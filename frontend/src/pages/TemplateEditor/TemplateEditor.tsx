@@ -27,6 +27,7 @@ export function TemplateEditor() {
   const editor = useTemplateEditor(id)
   const [htmlPreview, setHtmlPreview] = useState<string | null>(null)
   const [activeDragId, setActiveDragId] = useState<string | null>(null)
+  const [duplicating, setDuplicating] = useState(false)
   const [, setPostEntrySync] = useState(0)
 
   const sensors = useSensors(
@@ -91,6 +92,20 @@ export function TemplateEditor() {
     }
   }, [id, editor])
 
+  const handleDuplicate = useCallback(async () => {
+    if (!id) return
+    setDuplicating(true)
+    try {
+      await editor.save()
+      const copy = await api.duplicateTemplate(id)
+      navigate(`/templates/${copy.id}`, { state: { k: 1 } })
+    } catch (err) {
+      console.error('Failed to duplicate template:', err)
+    } finally {
+      setDuplicating(false)
+    }
+  }, [id, editor, navigate])
+
   if (editor.loading) {
     return (
       <div className="editor-loading">
@@ -150,6 +165,14 @@ export function TemplateEditor() {
             </span>
             <button className="btn-secondary" onClick={() => editor.save()}>
               Save
+            </button>
+            <button
+              type="button"
+              className="btn-secondary"
+              disabled={duplicating}
+              onClick={handleDuplicate}
+            >
+              {duplicating ? 'Duplicating…' : 'Duplicate'}
             </button>
             <button className="btn-primary" onClick={handleExportHtml}>
               Export HTML

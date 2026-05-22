@@ -88,6 +88,37 @@ def test_get_template_not_found():
     assert response.status_code == 404
 
 
+def test_duplicate_template():
+    create_resp = client.post(
+        "/api/templates",
+        json={
+            "name": "Newsletter",
+            "subject": "Weekly",
+            "content": [{"id": "b1", "type": "text", "properties": {"content": "Hi"}}],
+            "preview_text": "Peek",
+        },
+    )
+    source_id = create_resp.json()["id"]
+
+    dup_resp = client.post(f"/api/templates/{source_id}/duplicate")
+    assert dup_resp.status_code == 201
+    dup = dup_resp.json()
+    assert dup["id"] != source_id
+    assert dup["name"] == "Newsletter (copy)"
+    assert dup["subject"] == "Weekly"
+    assert dup["preview_text"] == "Peek"
+    assert len(dup["content"]) == 1
+    assert dup["content"][0]["type"] == "text"
+
+    original = client.get(f"/api/templates/{source_id}").json()
+    assert original["name"] == "Newsletter"
+
+
+def test_duplicate_template_not_found():
+    response = client.post("/api/templates/nonexistent-id/duplicate")
+    assert response.status_code == 404
+
+
 def test_update_template():
     create_resp = client.post(
         "/api/templates", json={"name": "Original", "subject": "Old Subject"}

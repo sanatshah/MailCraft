@@ -87,7 +87,10 @@ export function TemplateEditor() {
     setPreviewError(null)
     setPreviewLoading(true)
     try {
-      await editor.save()
+      const saved = await editor.save()
+      if (!saved) {
+        throw new Error('Failed to save template before preview')
+      }
       const html = await api.getHtml(id)
       setHtmlPreview(html)
     } catch (err) {

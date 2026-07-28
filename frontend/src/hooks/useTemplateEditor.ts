@@ -48,8 +48,8 @@ export function useTemplateEditor(templateId: string | undefined) {
   }, [templateId])
 
   // Auto-save (debounced)
-  const save = useCallback(async () => {
-    if (!templateId) return
+  const save = useCallback(async (): Promise<boolean> => {
+    if (!templateId) return false
     try {
       setSaving(true)
       const updated = await api.updateTemplate(templateId, {
@@ -59,8 +59,10 @@ export function useTemplateEditor(templateId: string | undefined) {
         preview_text: previewText,
       })
       setTemplate(updated)
+      return true
     } catch {
       // Silently fail auto-save — user can retry manually
+      return false
     } finally {
       setSaving(false)
     }

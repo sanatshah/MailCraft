@@ -33,7 +33,10 @@ function pathnameFrom(input: RequestInfo | URL): string {
 
 const htmlPreview = '<!DOCTYPE html><html><body><p>Preview body</p></body></html>'
 
-function setupFetch({ failHtmlPreview = false }: { failHtmlPreview?: boolean } = {}) {
+function setupFetch({
+  failHtmlPreview = false,
+  failSave = false,
+}: { failHtmlPreview?: boolean; failSave?: boolean } = {}) {
   vi.stubGlobal(
     'fetch',
     vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
@@ -42,6 +45,9 @@ function setupFetch({ failHtmlPreview = false }: { failHtmlPreview?: boolean } =
         return Promise.resolve(new Response(JSON.stringify(templatePayload)))
       }
       if (path === '/api/templates/tpl-1' && init?.method === 'PUT') {
+        if (failSave) {
+          return Promise.resolve(new Response('server error', { status: 500 }))
+        }
         return Promise.resolve(new Response(JSON.stringify({ ...templatePayload, ...JSON.parse(String(init.body)) })))
       }
       if (path === '/api/templates/tpl-1/html') {
@@ -137,5 +143,31 @@ describe('TemplateEditor', () => {
         'Unable to generate the email preview. Please try again.',
       )
     })
+  })
+
+  it('shows a visible error when save fails before preview', async () => {
+    vi.unstubAllGlobals()
+    setupFetch({ failSave: true })
+
+    render(
+      <MemoryRouter initialEntries={['/templates/tpl-1']}>
+        <Routes>
+          <Route path="/templates/:id" element={<TemplateEditor />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    await waitFor(() => {
+      expect(screen.getByTestId('template-editor')).toBeInTheDocument()
+    })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Preview Email' }))
+
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveTextContent(
+        'Unable to generate the email preview. Please try again.',
+      )
+    })
+    expect(screen.queryByRole('heading', { name: 'Email Preview' })).not.toBeInTheDocument()
   })
 })

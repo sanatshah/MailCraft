@@ -1,4 +1,5 @@
 import type { Block } from '../../types'
+import { BRAND } from '../../styles/brand'
 
 export function TextBlock({ block }: { block: Block }) {
   const { content, fontSize, color, alignment, padding } = block.properties as {
@@ -14,7 +15,7 @@ export function TextBlock({ block }: { block: Block }) {
       style={{
         padding: `${padding ?? 16}px`,
         fontSize: `${fontSize ?? 16}px`,
-        color: color ?? '#232426',
+        color: color ?? BRAND.text,
         textAlign: (alignment as 'left' | 'center' | 'right') ?? 'left',
         lineHeight: 1.5,
         wordBreak: 'break-word',

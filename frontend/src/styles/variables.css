@@ -1,33 +1,48 @@
 :root {
-  /* Klaviyo-inspired color palette */
-  --color-sidebar: #232426;
-  --color-sidebar-hover: #2e3033;
-  --color-sidebar-active: #383a3e;
-  --color-sidebar-text: #b0b3b8;
-  --color-sidebar-text-active: #ffffff;
+  /* Xfinity brand palette (from xfinity.com) */
+  --color-xfinity-deep: #4828A0;
+  --color-xfinity-primary: #6838C0;
+  --color-xfinity-bright: #7840E0;
+  --color-xfinity-lavender: #A888D8;
+  --color-xfinity-mist: #EBE3FF;
 
-  --color-bg: #FFFAF3;
-  --color-bg-secondary: #F5F2EC;
+  /* Legacy peacock aliases → Xfinity purple scale */
+  --color-peacock-amber: #A888D8;
+  --color-peacock-orange: #7840E0;
+  --color-peacock-rose: #CB1F47;
+  --color-peacock-purple: #6838C0;
+  --color-peacock-blue: #6838C0;
+  --color-peacock-green: #00B345;
+
+  --color-sidebar: #1A1A1A;
+  --color-sidebar-hover: #2A2A2A;
+  --color-sidebar-active: #333333;
+  --color-sidebar-text: #B0B0B0;
+  --color-sidebar-text-active: #FFFFFF;
+
+  --color-bg: #F6F6F8;
+  --color-bg-secondary: #EEEEF0;
   --color-surface: #FFFFFF;
-  --color-surface-hover: #FAFAF8;
+  --color-surface-hover: #FAFAFC;
+  --color-surface-muted: #F6F6F8;
 
-  --color-primary: #EF6351;
-  --color-primary-hover: #E74F3C;
+  --color-primary: #6838C0;
+  --color-primary-hover: #542E9A;
   --color-primary-text: #FFFFFF;
 
-  --color-secondary: #BBC7B6;
-  --color-tertiary: #C9AEF1;
+  --color-secondary: #A888D8;
+  --color-tertiary: #7840E0;
 
-  --color-text: #232426;
-  --color-text-secondary: #6B6E73;
-  --color-text-muted: #9CA0A6;
+  --color-text: #1A1A1A;
+  --color-text-secondary: #555555;
+  --color-text-muted: #888888;
 
-  --color-border: #E8E5E0;
-  --color-border-light: #F0EDE8;
+  --color-border: #E5E5E7;
+  --color-border-light: #EEEEF0;
 
-  --color-danger: #DC3545;
-  --color-danger-hover: #C82333;
-  --color-success: #28A745;
+  --color-danger: #CB1F47;
+  --color-danger-hover: #A8193A;
+  --color-success: #00B345;
 
   /* Spacing */
   --space-xs: 4px;
@@ -54,7 +69,7 @@
   --shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.16);
 
   /* Typography */
-  --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-size-xs: 11px;
   --font-size-sm: 13px;
   --font-size-md: 14px;

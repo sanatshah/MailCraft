@@ -12,18 +12,23 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+XFINITY_PURPLE = "#6838C0"
+COMCAST_TEXT = "#1A1A1A"
+COMCAST_MUTED = "#888888"
+COMCAST_BORDER = "#E5E5E7"
+
 SEED_TEMPLATES = [
     {
-        "name": "Welcome Series",
-        "subject": "Welcome to our family! 🎉",
-        "preview_text": "We're so glad you're here",
+        "name": "Welcome to Xfinity",
+        "subject": "Welcome to Xfinity — let's get you connected",
+        "preview_text": "Your Xfinity account is ready to go",
         "content": [
             {
                 "id": str(uuid.uuid4()),
                 "type": "image",
                 "properties": {
-                    "src": "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=600&h=200&fit=crop",
-                    "alt": "Welcome banner",
+                    "src": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=200&fit=crop",
+                    "alt": "Connected home with Xfinity",
                     "width": "100%",
                     "alignment": "center",
                     "padding": 0,
@@ -33,9 +38,9 @@ SEED_TEMPLATES = [
                 "id": str(uuid.uuid4()),
                 "type": "text",
                 "properties": {
-                    "content": "<h1 style='margin:0;'>Welcome aboard! 👋</h1>",
+                    "content": "<h1 style='margin:0;color:#6838C0;'>Welcome to Xfinity</h1>",
                     "fontSize": 24,
-                    "color": "#232426",
+                    "color": XFINITY_PURPLE,
                     "alignment": "center",
                     "padding": 24,
                 },
@@ -44,7 +49,11 @@ SEED_TEMPLATES = [
                 "id": str(uuid.uuid4()),
                 "type": "text",
                 "properties": {
-                    "content": "We're thrilled to have you join us. Here's what you can expect from our community – exclusive updates, special offers, and helpful tips delivered straight to your inbox.",
+                    "content": (
+                        "Thanks for choosing Xfinity. Your account is set up and ready — "
+                        "manage your internet, TV, and mobile services from the Xfinity app "
+                        "or your online account."
+                    ),
                     "fontSize": 16,
                     "color": "#555555",
                     "alignment": "center",
@@ -55,9 +64,9 @@ SEED_TEMPLATES = [
                 "id": str(uuid.uuid4()),
                 "type": "button",
                 "properties": {
-                    "text": "Get Started",
-                    "url": "https://example.com/start",
-                    "backgroundColor": "#EF6351",
+                    "text": "Go to My Account",
+                    "url": "https://www.xfinity.com/myaccount",
+                    "backgroundColor": XFINITY_PURPLE,
                     "textColor": "#FFFFFF",
                     "borderRadius": 6,
                     "alignment": "center",
@@ -68,7 +77,7 @@ SEED_TEMPLATES = [
                 "id": str(uuid.uuid4()),
                 "type": "divider",
                 "properties": {
-                    "color": "#E8E5E0",
+                    "color": COMCAST_BORDER,
                     "thickness": 1,
                     "width": 80,
                     "padding": 16,
@@ -78,9 +87,12 @@ SEED_TEMPLATES = [
                 "id": str(uuid.uuid4()),
                 "type": "text",
                 "properties": {
-                    "content": "Questions? Just reply to this email — we're here to help!",
+                    "content": (
+                        "Need setup help? Chat with us in the Xfinity app or call "
+                        "1-800-XFINITY — we're here 24/7."
+                    ),
                     "fontSize": 14,
-                    "color": "#999999",
+                    "color": COMCAST_MUTED,
                     "alignment": "center",
                     "padding": 16,
                 },
@@ -88,17 +100,17 @@ SEED_TEMPLATES = [
         ],
     },
     {
-        "name": "Summer Sale",
-        "subject": "☀️ Summer Sale — Up to 50% Off!",
-        "preview_text": "Don't miss our biggest sale of the year",
+        "name": "Gigabit Upgrade Offer",
+        "subject": "Upgrade to Gigabit Internet — limited-time offer",
+        "preview_text": "Faster speeds for streaming, gaming, and work",
         "content": [
             {
                 "id": str(uuid.uuid4()),
                 "type": "text",
                 "properties": {
-                    "content": "<h1 style='margin:0;color:#EF6351;'>SUMMER SALE</h1>",
+                    "content": "<h1 style='margin:0;color:#6838C0;'>GIGABIT INTERNET</h1>",
                     "fontSize": 32,
-                    "color": "#EF6351",
+                    "color": XFINITY_PURPLE,
                     "alignment": "center",
                     "padding": 32,
                 },
@@ -107,9 +119,9 @@ SEED_TEMPLATES = [
                 "id": str(uuid.uuid4()),
                 "type": "text",
                 "properties": {
-                    "content": "<h2 style='margin:0;'>Up to 50% Off Everything</h2>",
+                    "content": "<h2 style='margin:0;'>Upgrade your home connection</h2>",
                     "fontSize": 20,
-                    "color": "#232426",
+                    "color": COMCAST_TEXT,
                     "alignment": "center",
                     "padding": 8,
                 },
@@ -123,9 +135,23 @@ SEED_TEMPLATES = [
                 "id": str(uuid.uuid4()),
                 "type": "image",
                 "properties": {
-                    "src": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=600&h=300&fit=crop",
-                    "alt": "Summer sale products",
+                    "src": "https://images.unsplash.com/photo-1544197150-b99a580bb7a0?w=600&h=300&fit=crop",
+                    "alt": "High-speed internet at home",
                     "width": "100%",
+                    "alignment": "center",
+                    "padding": 16,
+                },
+            },
+            {
+                "id": str(uuid.uuid4()),
+                "type": "text",
+                "properties": {
+                    "content": (
+                        "Get Xfinity Gigabit Internet with download speeds up to 1.2 Gbps. "
+                        "Perfect for 4K streaming, video calls, and smart home devices."
+                    ),
+                    "fontSize": 16,
+                    "color": "#555555",
                     "alignment": "center",
                     "padding": 16,
                 },
@@ -134,9 +160,9 @@ SEED_TEMPLATES = [
                 "id": str(uuid.uuid4()),
                 "type": "button",
                 "properties": {
-                    "text": "Shop Now →",
-                    "url": "https://example.com/sale",
-                    "backgroundColor": "#EF6351",
+                    "text": "See Upgrade Options",
+                    "url": "https://www.xfinity.com/learn/internet-service",
+                    "backgroundColor": XFINITY_PURPLE,
                     "textColor": "#FFFFFF",
                     "borderRadius": 6,
                     "alignment": "center",
@@ -147,9 +173,9 @@ SEED_TEMPLATES = [
                 "id": str(uuid.uuid4()),
                 "type": "text",
                 "properties": {
-                    "content": "Sale ends July 31st. Free shipping on orders over $50.",
+                    "content": "Offer available to eligible Xfinity Internet customers. Terms apply.",
                     "fontSize": 14,
-                    "color": "#999999",
+                    "color": COMCAST_MUTED,
                     "alignment": "center",
                     "padding": 16,
                 },
@@ -157,17 +183,17 @@ SEED_TEMPLATES = [
         ],
     },
     {
-        "name": "Cart Reminder",
-        "subject": "You left something behind 🛒",
-        "preview_text": "Your cart is waiting for you",
+        "name": "Bill Payment Reminder",
+        "subject": "Your Xfinity bill is ready",
+        "preview_text": "View and pay your statement online",
         "content": [
             {
                 "id": str(uuid.uuid4()),
                 "type": "text",
                 "properties": {
-                    "content": "<h1 style='margin:0;'>Forgot something?</h1>",
+                    "content": "<h1 style='margin:0;'>Your bill is ready</h1>",
                     "fontSize": 24,
-                    "color": "#232426",
+                    "color": COMCAST_TEXT,
                     "alignment": "center",
                     "padding": 32,
                 },
@@ -176,7 +202,10 @@ SEED_TEMPLATES = [
                 "id": str(uuid.uuid4()),
                 "type": "text",
                 "properties": {
-                    "content": "Looks like you left some great items in your cart. Don't worry — we saved them for you!",
+                    "content": (
+                        "Your latest Xfinity statement is available. Sign in to view details, "
+                        "set up Auto Pay, or make a one-time payment — it only takes a minute."
+                    ),
                     "fontSize": 16,
                     "color": "#555555",
                     "alignment": "center",
@@ -187,7 +216,7 @@ SEED_TEMPLATES = [
                 "id": str(uuid.uuid4()),
                 "type": "divider",
                 "properties": {
-                    "color": "#E8E5E0",
+                    "color": COMCAST_BORDER,
                     "thickness": 1,
                     "width": 100,
                     "padding": 16,
@@ -197,9 +226,9 @@ SEED_TEMPLATES = [
                 "id": str(uuid.uuid4()),
                 "type": "button",
                 "properties": {
-                    "text": "Complete Your Order",
-                    "url": "https://example.com/cart",
-                    "backgroundColor": "#232426",
+                    "text": "Pay My Bill",
+                    "url": "https://www.xfinity.com/myaccount/billing",
+                    "backgroundColor": XFINITY_PURPLE,
                     "textColor": "#FFFFFF",
                     "borderRadius": 6,
                     "alignment": "center",
@@ -215,9 +244,12 @@ SEED_TEMPLATES = [
                 "id": str(uuid.uuid4()),
                 "type": "text",
                 "properties": {
-                    "content": "Need help? Reply to this email and our team will assist you.",
+                    "content": (
+                        "Questions about your bill? Visit xfinity.com/support or message us "
+                        "through the Xfinity app."
+                    ),
                     "fontSize": 14,
-                    "color": "#999999",
+                    "color": COMCAST_MUTED,
                     "alignment": "center",
                     "padding": 16,
                 },

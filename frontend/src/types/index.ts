@@ -1,3 +1,5 @@
+import { BRAND } from '../styles/brand'
+
 export type BlockType = 'text' | 'image' | 'button' | 'divider' | 'spacer' | 'columns'
 
 export interface TextProperties {
@@ -138,7 +140,7 @@ export const DEFAULT_BLOCK_PROPERTIES: Record<BlockType, Record<string, unknown>
   text: {
     content: 'Enter your text here...',
     fontSize: 16,
-    color: '#232426',
+    color: BRAND.text,
     alignment: 'left',
     padding: 16,
   },
@@ -153,14 +155,14 @@ export const DEFAULT_BLOCK_PROPERTIES: Record<BlockType, Record<string, unknown>
   button: {
     text: 'Click Here',
     url: '#',
-    backgroundColor: '#EF6351',
+    backgroundColor: BRAND.primary,
     textColor: '#FFFFFF',
     borderRadius: 6,
     alignment: 'center',
     padding: 16,
   },
   divider: {
-    color: '#E8E5E0',
+    color: BRAND.border,
     thickness: 1,
     width: 100,
     padding: 16,

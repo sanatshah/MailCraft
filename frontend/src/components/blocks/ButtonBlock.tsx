@@ -1,4 +1,5 @@
 import type { Block } from '../../types'
+import { BRAND } from '../../styles/brand'
 
 export function ButtonBlock({ block }: { block: Block }) {
   const { text, url, backgroundColor, textColor, borderRadius, alignment, padding } =
@@ -25,7 +26,7 @@ export function ButtonBlock({ block }: { block: Block }) {
         rel="noopener noreferrer"
         style={{
           display: 'inline-block',
-          backgroundColor: backgroundColor ?? '#EF6351',
+          backgroundColor: backgroundColor ?? BRAND.primary,
           color: textColor ?? '#FFFFFF',
           textDecoration: 'none',
           padding: '12px 32px',

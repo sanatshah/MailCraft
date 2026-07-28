@@ -1,4 +1,5 @@
 import type { Block } from '../../types'
+import { BRAND } from '../../styles/brand'
 import './PropertiesPanel.css'
 
 interface PropertiesPanelProps {
@@ -40,13 +41,13 @@ function TextProperties({ block, onUpdate }: { block: Block; onUpdate: (props: R
           <input
             type="color"
             className="prop-color"
-            value={(p.color as string) ?? '#232426'}
+            value={(p.color as string) ?? BRAND.text}
             onChange={(e) => onUpdate({ color: e.target.value })}
           />
           <input
             type="text"
             className="prop-input"
-            value={(p.color as string) ?? '#232426'}
+            value={(p.color as string) ?? BRAND.text}
             onChange={(e) => onUpdate({ color: e.target.value })}
           />
         </div>
@@ -134,13 +135,13 @@ function ButtonProperties({ block, onUpdate }: { block: Block; onUpdate: (props:
           <input
             type="color"
             className="prop-color"
-            value={(p.backgroundColor as string) ?? '#EF6351'}
+            value={(p.backgroundColor as string) ?? BRAND.primary}
             onChange={(e) => onUpdate({ backgroundColor: e.target.value })}
           />
           <input
             type="text"
             className="prop-input"
-            value={(p.backgroundColor as string) ?? '#EF6351'}
+            value={(p.backgroundColor as string) ?? BRAND.primary}
             onChange={(e) => onUpdate({ backgroundColor: e.target.value })}
           />
         </div>
@@ -192,13 +193,13 @@ function DividerProperties({ block, onUpdate }: { block: Block; onUpdate: (props
           <input
             type="color"
             className="prop-color"
-            value={(p.color as string) ?? '#E8E5E0'}
+            value={(p.color as string) ?? BRAND.border}
             onChange={(e) => onUpdate({ color: e.target.value })}
           />
           <input
             type="text"
             className="prop-input"
-            value={(p.color as string) ?? '#E8E5E0'}
+            value={(p.color as string) ?? BRAND.border}
             onChange={(e) => onUpdate({ color: e.target.value })}
           />
         </div>

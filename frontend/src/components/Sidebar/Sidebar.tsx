@@ -50,11 +50,11 @@ export function Sidebar() {
     <aside className="sidebar" data-testid="sidebar">
       <div className="sidebar-header">
         <div className="sidebar-logo">
-          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
-            <rect width="32" height="32" rx="8" fill="#EF6351" />
-            <path d="M8 10h16v2H8zM8 15h12v2H8zM8 20h14v2H8z" fill="#fff" />
-          </svg>
-          <span className="sidebar-brand">MailCraft</span>
+          <img
+            src="/peacock-logo.png"
+            alt="NBC Peacock"
+            className="sidebar-logo-image"
+          />
         </div>
       </div>
 

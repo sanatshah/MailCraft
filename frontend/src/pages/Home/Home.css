@@ -2,7 +2,7 @@
   width: 32px;
   height: 32px;
   border: 3px solid var(--color-border, #e8e5e0);
-  border-top-color: var(--color-primary, #ef6351);
+  border-top-color: var(--color-primary, #6838c0);
   border-radius: 50%;
   animation: home-spin 0.8s linear infinite;
 }
@@ -59,7 +59,7 @@
   border: 1px solid var(--color-border, #e8e5e0);
   background: var(--color-surface, #fff);
   font-size: 0.875rem;
-  color: var(--color-text, #232426);
+  color: var(--color-text, #1a1a1a);
 }
 
 .home-templates-link {
@@ -80,7 +80,7 @@
   margin: 0 0 0.5rem;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--color-text, #232426);
+  color: var(--color-text, #1a1a1a);
 }
 
 .home-empty-banner p {
@@ -126,12 +126,12 @@
 .home-kpi-value {
   font-size: 1.625rem;
   font-weight: 700;
-  color: var(--color-text, #232426);
+  color: var(--color-text, #1a1a1a);
   line-height: 1.2;
 }
 
 .home-kpi-value--warn {
-  color: #c45c4a;
+  color: var(--color-danger, #cb1f47);
 }
 
 .home-kpi-hint {
@@ -148,7 +148,7 @@
   font-size: 1.0625rem;
   font-weight: 600;
   margin: 0 0 1rem;
-  color: var(--color-text, #232426);
+  color: var(--color-text, #1a1a1a);
 }
 
 .home-trend-chart {
@@ -177,13 +177,13 @@
 }
 
 .home-trend-dot--sent {
-  background: #3d8b6e;
+  background: var(--color-primary, #6838c0);
 }
 .home-trend-dot--failed {
-  background: #c45c4a;
+  background: var(--color-danger, #cb1f47);
 }
 .home-trend-dot--opens {
-  background: #5b7fd1;
+  background: var(--color-secondary, #a888d8);
 }
 
 .home-trend-bars {
@@ -222,13 +222,13 @@
 }
 
 .home-trend-seg--sent {
-  background: #3d8b6e;
+  background: var(--color-primary, #6838c0);
 }
 .home-trend-seg--failed {
-  background: #c45c4a;
+  background: var(--color-danger, #cb1f47);
 }
 .home-trend-seg--opens {
-  background: #5b7fd1;
+  background: var(--color-secondary, #a888d8);
 }
 
 .home-trend-day {
@@ -270,7 +270,7 @@
   display: block;
   font-weight: 600;
   font-size: 0.875rem;
-  color: var(--color-text, #232426);
+  color: var(--color-text, #1a1a1a);
 }
 
 .home-top-stats {
@@ -287,7 +287,7 @@
 .home-fail-recipient {
   font-weight: 600;
   font-size: 0.875rem;
-  color: var(--color-text, #232426);
+  color: var(--color-text, #1a1a1a);
 }
 
 .home-fail-subject {
@@ -305,7 +305,7 @@
 }
 
 .home-fail-reason {
-  color: #c45c4a;
+  color: var(--color-danger, #cb1f47);
 }
 
 .home-refreshing {
@@ -329,7 +329,7 @@
   padding: 0.625rem 1.125rem;
   border: none;
   border-radius: var(--radius-md, 8px);
-  background: #ef6351;
+  background: var(--color-primary, #6838c0);
   color: #fff;
   font-size: 0.875rem;
   font-weight: 600;

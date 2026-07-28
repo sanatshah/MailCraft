@@ -122,9 +122,9 @@ describe('App', () => {
     window.history.replaceState({}, '', '/')
   })
 
-  it('renders the sidebar with MailCraft branding', () => {
+  it('renders the sidebar with peacock branding', () => {
     render(<App />)
-    expect(screen.getByText('MailCraft')).toBeInTheDocument()
+    expect(screen.getByAltText('NBC Peacock')).toBeInTheDocument()
   })
 
   it('renders the sidebar navigation', () => {

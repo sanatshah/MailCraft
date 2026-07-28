@@ -10,21 +10,22 @@
 }
 
 .sidebar-header {
-  padding: var(--space-lg) var(--space-md);
+  padding: var(--space-md) var(--space-md);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .sidebar-logo {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
+  justify-content: center;
 }
 
-.sidebar-brand {
-  font-size: var(--font-size-lg);
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: -0.02em;
+.sidebar-logo-image {
+  display: block;
+  width: 100%;
+  max-width: 60px;
+  height: auto;
+  object-fit: contain;
 }
 
 .sidebar-nav {

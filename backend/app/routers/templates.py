@@ -168,7 +168,7 @@ def _block_to_html(block: dict) -> str:
     if block_type == "button":
         text = props.get("text", "Click Here")
         url = props.get("url", "#")
-        bg = props.get("backgroundColor", "#EF6351")
+        bg = props.get("backgroundColor", "#6838C0")
         text_color = props.get("textColor", "#FFFFFF")
         radius = props.get("borderRadius", 4)
         align = props.get("alignment", "center")

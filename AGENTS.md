@@ -37,3 +37,4 @@ On first start, the backend auto-creates `backend/email_templates.db` and seeds 
 - The VM's system Python 3.12 does not ship `python3.12-venv` by default. The update script installs it via `apt`. If venv creation fails with "ensurepip is not available", run `sudo apt-get install -y python3.12-venv`.
 - The backend venv lives at `backend/.venv`. Always activate it before running backend commands.
 - The frontend uses `npm` (lockfile: `package-lock.json`).
+- Known pre-existing app bug (not an environment issue): the frontend "Create Template" button crashes the editor with a React "Too many re-renders" loop. It navigates to the editor with router state `{ k: 1 }`, and `TemplateEditor.tsx` calls `setState` in the render body when that state is present. Opening/editing an **existing** template works fine. To exercise the editor end to end, open an existing template rather than creating a new one, or create templates via the API (`POST /api/templates`).

@@ -7,8 +7,11 @@ interface HtmlPreviewModalProps {
   title?: string
 }
 
-export function HtmlPreviewModal({ html, onClose, title = 'HTML Export' }: HtmlPreviewModalProps) {
+type PreviewTab = 'preview' | 'code'
+
+export function HtmlPreviewModal({ html, onClose, title = 'Email Preview' }: HtmlPreviewModalProps) {
   const [copied, setCopied] = useState(false)
+  const [activeTab, setActiveTab] = useState<PreviewTab>('preview')
 
   const handleCopy = useCallback(async () => {
     try {
@@ -30,12 +33,18 @@ export function HtmlPreviewModal({ html, onClose, title = 'HTML Export' }: HtmlP
 
   return (
     <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="modal-content"
+        role="dialog"
+        aria-label={title}
+        aria-modal="true"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="modal-header">
           <h2>{title}</h2>
           <div className="modal-actions">
             <button className="btn-copy" onClick={handleCopy}>
-              {copied ? '✓ Copied!' : 'Copy HTML'}
+              {copied ? 'Copied!' : 'Copy HTML'}
             </button>
             <button className="modal-close" onClick={onClose}>
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -44,10 +53,39 @@ export function HtmlPreviewModal({ html, onClose, title = 'HTML Export' }: HtmlP
             </button>
           </div>
         </div>
+        <div className="modal-tabs" role="tablist" aria-label="Email preview views">
+          <button
+            className={activeTab === 'preview' ? 'active' : ''}
+            role="tab"
+            aria-selected={activeTab === 'preview'}
+            onClick={() => setActiveTab('preview')}
+          >
+            Preview
+          </button>
+          <button
+            className={activeTab === 'code' ? 'active' : ''}
+            role="tab"
+            aria-selected={activeTab === 'code'}
+            onClick={() => setActiveTab('code')}
+          >
+            HTML
+          </button>
+        </div>
         <div className="modal-body">
-          <pre className="code-view">
-            <code>{html}</code>
-          </pre>
+          {activeTab === 'preview' ? (
+            <div className="preview-view" role="tabpanel" aria-label="Rendered email preview">
+              <iframe
+                className="preview-frame"
+                title="Rendered email preview"
+                srcDoc={html}
+                sandbox=""
+              />
+            </div>
+          ) : (
+            <pre className="code-view" role="tabpanel" aria-label="HTML source">
+              <code>{html}</code>
+            </pre>
+          )}
         </div>
       </div>
     </div>

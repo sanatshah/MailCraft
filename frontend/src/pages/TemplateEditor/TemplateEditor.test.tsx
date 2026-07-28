@@ -31,7 +31,9 @@ function pathnameFrom(input: RequestInfo | URL): string {
   return new URL(href, 'http://localhost').pathname
 }
 
-function setupFetch() {
+const htmlPreview = '<!DOCTYPE html><html><body><p>Preview body</p></body></html>'
+
+function setupFetch({ failHtmlPreview = false }: { failHtmlPreview?: boolean } = {}) {
   vi.stubGlobal(
     'fetch',
     vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
@@ -43,8 +45,11 @@ function setupFetch() {
         return Promise.resolve(new Response(JSON.stringify({ ...templatePayload, ...JSON.parse(String(init.body)) })))
       }
       if (path === '/api/templates/tpl-1/html') {
+        if (failHtmlPreview) {
+          return Promise.resolve(new Response('server error', { status: 500 }))
+        }
         return Promise.resolve(
-          new Response('<!DOCTYPE html><html><body><p>Preview body</p></body></html>', {
+          new Response(htmlPreview, {
             headers: { 'Content-Type': 'text/html; charset=utf-8' },
           }),
         )
@@ -64,7 +69,7 @@ describe('TemplateEditor', () => {
     setupFetch()
   })
 
-  it('opens HTML export modal with source when Export HTML is clicked', async () => {
+  it('opens rendered email preview when Preview Email is clicked', async () => {
     render(
       <MemoryRouter initialEntries={['/templates/tpl-1']}>
         <Routes>
@@ -77,11 +82,60 @@ describe('TemplateEditor', () => {
       expect(screen.getByTestId('template-editor')).toBeInTheDocument()
     })
 
-    fireEvent.click(screen.getByRole('button', { name: 'Export HTML' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Preview Email' }))
 
     await waitFor(() => {
-      expect(screen.getByRole('heading', { name: 'HTML Export' })).toBeInTheDocument()
+      expect(screen.getByRole('heading', { name: 'Email Preview' })).toBeInTheDocument()
     })
-    expect(screen.getByText(/Preview body/)).toBeInTheDocument()
+    expect(screen.getByTitle('Rendered email preview')).toHaveAttribute('srcdoc', htmlPreview)
+  })
+
+  it('keeps HTML source available from the preview modal', async () => {
+    render(
+      <MemoryRouter initialEntries={['/templates/tpl-1']}>
+        <Routes>
+          <Route path="/templates/:id" element={<TemplateEditor />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    await waitFor(() => {
+      expect(screen.getByTestId('template-editor')).toBeInTheDocument()
+    })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Preview Email' }))
+    await waitFor(() => {
+      expect(screen.getByRole('dialog', { name: 'Email Preview' })).toBeInTheDocument()
+    })
+
+    fireEvent.click(screen.getByRole('tab', { name: 'HTML' }))
+
+    expect(screen.getByRole('tabpanel', { name: 'HTML source' })).toHaveTextContent('Preview body')
+    expect(screen.getByRole('button', { name: 'Copy HTML' })).toBeInTheDocument()
+  })
+
+  it('shows a visible error when email preview generation fails', async () => {
+    vi.unstubAllGlobals()
+    setupFetch({ failHtmlPreview: true })
+
+    render(
+      <MemoryRouter initialEntries={['/templates/tpl-1']}>
+        <Routes>
+          <Route path="/templates/:id" element={<TemplateEditor />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    await waitFor(() => {
+      expect(screen.getByTestId('template-editor')).toBeInTheDocument()
+    })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Preview Email' }))
+
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveTextContent(
+        'Unable to generate the email preview. Please try again.',
+      )
+    })
   })
 })

@@ -97,6 +97,13 @@
   padding: 0 var(--space-sm);
 }
 
+.preview-error {
+  max-width: 260px;
+  color: var(--color-danger);
+  font-size: var(--font-size-xs);
+  line-height: 1.4;
+}
+
 .btn-secondary {
   padding: 7px 16px;
   border: 1px solid var(--color-border);
@@ -116,6 +123,11 @@
 .editor-toolbar .btn-primary {
   padding: 7px 16px;
   font-size: var(--font-size-sm);
+}
+
+.editor-toolbar .btn-primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
 }
 
 /* Panels */

@@ -26,6 +26,8 @@ export function TemplateEditor() {
   const location = useLocation()
   const editor = useTemplateEditor(id)
   const [htmlPreview, setHtmlPreview] = useState<string | null>(null)
+  const [previewError, setPreviewError] = useState<string | null>(null)
+  const [previewLoading, setPreviewLoading] = useState(false)
   const [activeDragId, setActiveDragId] = useState<string | null>(null)
   const [, setPostEntrySync] = useState(0)
 
@@ -80,14 +82,19 @@ export function TemplateEditor() {
     [editor],
   )
 
-  const handleExportHtml = useCallback(async () => {
+  const handlePreviewEmail = useCallback(async () => {
     if (!id) return
+    setPreviewError(null)
+    setPreviewLoading(true)
     try {
       await editor.save()
       const html = await api.getHtml(id)
       setHtmlPreview(html)
     } catch (err) {
-      console.error('Failed to export HTML:', err)
+      setPreviewError('Unable to generate the email preview. Please try again.')
+      console.error('Failed to preview email:', err)
+    } finally {
+      setPreviewLoading(false)
     }
   }, [id, editor])
 
@@ -148,11 +155,16 @@ export function TemplateEditor() {
             <span className="save-indicator">
               {editor.saving ? 'Saving…' : 'Saved'}
             </span>
+            {previewError && (
+              <span className="preview-error" role="alert">
+                {previewError}
+              </span>
+            )}
             <button className="btn-secondary" onClick={() => editor.save()}>
               Save
             </button>
-            <button className="btn-primary" onClick={handleExportHtml}>
-              Export HTML
+            <button className="btn-primary" onClick={handlePreviewEmail} disabled={previewLoading}>
+              {previewLoading ? 'Generating…' : 'Preview Email'}
             </button>
           </div>
         </div>
@@ -185,7 +197,11 @@ export function TemplateEditor() {
       </DragOverlay>
 
       {htmlPreview && (
-        <HtmlPreviewModal html={htmlPreview} onClose={() => setHtmlPreview(null)} />
+        <HtmlPreviewModal
+          html={htmlPreview}
+          onClose={() => setHtmlPreview(null)}
+          title="Email Preview"
+        />
       )}
     </DndContext>
   )

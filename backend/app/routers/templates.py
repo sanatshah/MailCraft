@@ -61,6 +61,45 @@ async def create_template(body: TemplateCreate) -> dict:
         conn.close()
 
 
+@router.post(
+    "/{template_id}/duplicate", response_model=TemplateResponse, status_code=201
+)
+async def duplicate_template(template_id: str) -> dict:
+    """Create a new template copied from an existing one."""
+    conn = get_connection()
+    try:
+        row = conn.execute(
+            "SELECT * FROM templates WHERE id = ?", (template_id,)
+        ).fetchone()
+        if row is None:
+            raise HTTPException(status_code=404, detail="Template not found")
+
+        source = row_to_dict(row)
+        new_id = str(uuid.uuid4())
+        now = _now()
+        dup_name = f"{source['name']} (copy)"
+        conn.execute(
+            """INSERT INTO templates (id, name, subject, content, preview_text, created_at, updated_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?)""",
+            (
+                new_id,
+                dup_name,
+                source["subject"],
+                json.dumps(source["content"]),
+                source.get("preview_text", ""),
+                now,
+                now,
+            ),
+        )
+        conn.commit()
+        row = conn.execute(
+            "SELECT * FROM templates WHERE id = ?", (new_id,)
+        ).fetchone()
+        return row_to_dict(row)
+    finally:
+        conn.close()
+
+
 @router.get("/{template_id}", response_model=TemplateResponse)
 async def get_template(template_id: str) -> dict:
     conn = get_connection()

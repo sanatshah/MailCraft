@@ -79,6 +79,16 @@ const sampleTop = {
   ],
 }
 
+const createdTemplate = {
+  id: 'created-template',
+  name: 'Untitled Template',
+  subject: '',
+  preview_text: '',
+  content: [],
+  created_at: '2026-01-01T00:00:00+00:00',
+  updated_at: '2026-01-01T00:00:00+00:00',
+}
+
 function setupFetch(options: {
   overview?: typeof emptyOverview
   trends?: typeof sampleTrends
@@ -92,7 +102,7 @@ function setupFetch(options: {
 
   vi.stubGlobal(
     'fetch',
-    vi.fn((input: RequestInfo | URL) => {
+    vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
       const path = pathnameFrom(input)
       if (path.startsWith('/api/dashboard/overview')) {
         return Promise.resolve(new Response(JSON.stringify(overview)))
@@ -103,8 +113,14 @@ function setupFetch(options: {
       if (path.startsWith('/api/dashboard/top-templates')) {
         return Promise.resolve(new Response(JSON.stringify(top)))
       }
+      if (path === '/api/templates' && init?.method === 'POST') {
+        return Promise.resolve(new Response(JSON.stringify(createdTemplate)))
+      }
       if (path === '/api/templates') {
         return Promise.resolve(new Response(JSON.stringify(templatesList)))
+      }
+      if (path === `/api/templates/${createdTemplate.id}`) {
+        return Promise.resolve(new Response(JSON.stringify(createdTemplate)))
       }
       return Promise.resolve(new Response('not found', { status: 404 }))
     }),
@@ -187,6 +203,22 @@ describe('App', () => {
       expect(screen.getByTestId('template-list')).toBeInTheDocument()
     })
     expect(screen.getByText('Email Templates')).toBeInTheDocument()
+  })
+
+  it('opens the editor after creating a template', async () => {
+    window.history.replaceState({}, '', '/templates')
+    render(<App />)
+
+    await waitFor(() => {
+      expect(screen.getByTestId('template-list')).toBeInTheDocument()
+    })
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'Create Template' })[0])
+
+    await waitFor(() => {
+      expect(screen.getByTestId('template-editor')).toBeInTheDocument()
+    })
+    expect(screen.getByDisplayValue('Untitled Template')).toBeInTheDocument()
   })
 
   it('navigates to account page from sidebar', async () => {
